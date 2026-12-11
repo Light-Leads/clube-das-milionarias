@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplique para o Clube das Milionárias</title>
+<meta name="description" content="Grupo de indicações entre empresárias brasileiras na Austrália. Aplique para entrar.">
+<meta property="og:title" content="Aplique para o Clube das Milionárias">
+<meta property="og:description" content="Grupo de indicações entre empresárias brasileiras na Austrália.">
+<meta property="og:image" content="https://light-leads.github.io/clube-das-milionarias/img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E3262F">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="brilho" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></symbol>
+</svg>
+
+<header class="topo">
+  <svg class="brilho b1"><use href="#brilho"/></svg>
+  <svg class="brilho b2"><use href="#brilho"/></svg>
+  <svg class="brilho b3"><use href="#brilho"/></svg>
+  <svg class="brilho b4"><use href="#brilho"/></svg>
+  <img class="selo" src="img/selo-creme.png" alt="Clube das Milionárias, est. 2026, Australia" width="829" height="455">
+  <p class="chamada">Indicações entre empresárias brasileiras na Austrália</p>
+</header>
+
+<main>
+  <form class="cartao" id="aplicacao" novalidate>
+    <span class="selo-tempo">Leva uns 2 minutos</span>
+    <h1>Aplique para entrar no Clube</h1>
+    <p class="intro">Conte um pouco sobre você e o seu business. Assim as outras empresárias sabem quem indicar para você.</p>
+
+    <h2 class="grupo-titulo"><svg><use href="#brilho"/></svg>Sobre você</h2>
+    <div class="campo">
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" autocomplete="name" required>
+    </div>
+
+    <h2 class="grupo-titulo"><svg><use href="#brilho"/></svg>Sobre o seu business</h2>
+    <div class="campo">
+      <label for="business">Nome do business</label>
+      <input id="business" name="business" autocomplete="organization" required>
+    </div>
+    <div class="campo">
+      <label for="instagram">Instagram do business</label>
+      <input id="instagram" name="instagram" placeholder="@seubusiness" autocapitalize="off" required>
+    </div>
+    <div class="campo">
+      <label for="telefone">Telefone / WhatsApp do business</label>
+      <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+61 4XX XXX XXX" required>
+    </div>
+    <div class="campo">
+      <label for="email">E-mail do business</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required>
+    </div>
+    <div class="campo linha">
+      <div>
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" placeholder="Ex.: Gold Coast" required>
+      </div>
+      <div>
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" required>
+          <option value="" disabled selected>...</option>
+          <option>QLD</option><option>NSW</option><option>VIC</option><option>WA</option>
+          <option>SA</option><option>TAS</option><option>ACT</option><option>NT</option>
+        </select>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="categoria">Categoria do business</label>
+      <select id="categoria" name="categoria" required>
+        <option value="" disabled selected>Escolha a que mais combina</option>
+        <option>Beleza &amp; Estética</option>
+        <option>Saúde &amp; Bem-estar</option>
+        <option>Moda &amp; Acessórios</option>
+        <option>Comida &amp; Bebida</option>
+        <option>Casa &amp; Limpeza</option>
+        <option>Trades &amp; Construção</option>
+        <option>Marketing &amp; Criatividade</option>
+        <option>Tecnologia &amp; Digital</option>
+        <option>Consultoria &amp; Negócios</option>
+        <option>Finanças &amp; Imóveis</option>
+        <option>Educação &amp; Cursos</option>
+        <option>Eventos &amp; Presentes</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="oque">O que você faz?</label>
+      <span class="dica" id="dica-oque">Do seu jeito. Ex.: consultoria de imagem para mulheres, bolos personalizados, limpeza de casas.</span>
+      <input id="oque" name="oque" aria-describedby="dica-oque" required>
+    </div>
+    <div class="campo">
+      <label for="cliente">Quem é o seu cliente?</label>
+      <span class="dica" id="dica-cliente">Isso ajuda as outras empresárias a indicarem clientes certos para você. Ex.: mulheres de 20 a 40 anos que querem emagrecer. Ou: pequenos negócios de serviços na Austrália.</span>
+      <textarea id="cliente" name="cliente" aria-describedby="dica-cliente" required></textarea>
+    </div>
+
+    <div class="armadilha" aria-hidden="true">
+      <label for="website">Não preencha</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button class="botao" type="submit" id="enviar">
+      <svg><use href="#brilho"/></svg><span>Enviar aplicação</span>
+    </button>
+    <p class="erro-envio" id="erro" role="alert"></p>
+    <p class="privacidade">Usamos estas informações só para analisar a sua entrada e para as indicações dentro do Clube.</p>
+  </form>
+</main>
+
+<footer>
+  <img src="img/selo-vermelho.png" alt="" width="829" height="455">
+  Clube das Milionárias · Est. 2026 · Australia
+</footer>
+
+<script>
+// Link do Apps Script (Implantar > App da Web). Sem ele, o formulário não envia.
+const ENDPOINT = '';
+
+const form = document.getElementById('aplicacao');
+const botao = document.getElementById('enviar');
+const erro = document.getElementById('erro');
+
+form.addEventListener('input', e => e.target.classList.remove('invalido'));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  erro.style.display = 'none';
+  let primeiro = null;
+  form.querySelectorAll('[required]').forEach(el => {
+    const vazio = !el.value.trim();
+    const emailRuim = el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if (vazio || emailRuim) { el.classList.add('invalido'); primeiro = primeiro || el; }
+  });
+  if (primeiro) {
+    erro.textContent = 'Falta preencher algum campo (marcado em vermelho).';
+    erro.style.display = 'block';
+    primeiro.focus();
+    return;
+  }
+  const ig = form.instagram.value.trim();
+  if (ig && !ig.startsWith('@') && !ig.includes('instagram.com')) form.instagram.value = '@' + ig;
+
+  if (!ENDPOINT) {
+    erro.textContent = 'O formulário ainda não está ligado à planilha.';
+    erro.style.display = 'block';
+    return;
+  }
+  botao.disabled = true;
+  botao.querySelector('span').textContent = 'Enviando...';
+  try {
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
+    window.location.href = 'obrigada.html';
+  } catch (err) {
+    botao.disabled = false;
+    botao.querySelector('span').textContent = 'Enviar aplicação';
+    erro.textContent = 'Não conseguimos enviar. Confira a sua internet e tente de novo.';
+    erro.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
