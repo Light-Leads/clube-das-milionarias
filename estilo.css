@@ -151,6 +151,11 @@ footer img { width: 120px; height: auto; display: block; margin: 0 auto 8px; opa
   margin: 0 0 24px;
 }
 
+.criado { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 11px; color: #9a7a88; text-decoration: none; }
+.criado img { width: 74px; height: auto; margin: 0; opacity: .85; display: inline-block; }
+.criado:hover img { opacity: 1; }
+footer { display: flex; flex-direction: column; align-items: center; }
+
 @media (min-width: 640px) {
   .topo { padding-top: 56px; }
   .cartao { padding: 40px 44px 36px; }
