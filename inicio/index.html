@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clube das Milionárias | Onde você está?</title>
+<meta name="description" content="Indicações entre empresárias brasileiras. Conte onde você está.">
+<meta property="og:title" content="Clube das Milionárias">
+<meta property="og:description" content="Indicações entre empresárias brasileiras. Conte onde você está.">
+<meta property="og:image" content="https://light-leads.github.io/clube-das-milionarias/img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E3262F">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css?v=5">
+<style>
+  .escolha { display: grid; gap: 12px; margin: 0 0 6px; }
+  .botao.claro { background: #fff; color: var(--ameixa); }
+  .botao.claro:hover { background: var(--rosa); }
+  .botao.claro[aria-pressed="true"] { background: var(--magenta); color: var(--creme); }
+  .botao small { font-family: var(--texto); font-size: 14px; font-weight: 500; opacity: .85; }
+  .paises { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+  .pais {
+    font: inherit; font-weight: 700; font-size: 16px; color: var(--ameixa);
+    background: var(--creme); border: 2px solid #e8c9d8; border-radius: 99px;
+    padding: 9px 16px; cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .pais:hover { border-color: var(--magenta); }
+  .pais[aria-pressed="true"] { background: var(--magenta); border-color: var(--magenta); color: var(--creme); }
+  .paises.invalido-grupo .pais { border-color: var(--vermelho); }
+  .oculto { display: none !important; }
+  .separador { border: 0; border-top: 2px dashed #ecd6e0; margin: 26px 0 4px; }
+  .fim h1 { text-align: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="brilho" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></symbol>
+</svg>
+
+<header class="topo">
+  <svg class="brilho b1"><use href="#brilho"/></svg>
+  <svg class="brilho b2"><use href="#brilho"/></svg>
+  <svg class="brilho b3"><use href="#brilho"/></svg>
+  <svg class="brilho b4"><use href="#brilho"/></svg>
+  <img class="selo" src="../img/selo-creme.png" alt="Clube das Milionárias, est. 2026" width="829" height="455">
+  <p class="chamada">Indicações entre empresárias brasileiras</p>
+</header>
+
+<main>
+  <form class="cartao" id="fora" novalidate>
+    <h1>Onde você está?</h1>
+    <p class="intro">Escolha onde fica o seu business.</p>
+
+    <div class="escolha">
+      <a class="botao" href="../"><svg><use href="#brilho"/></svg><span>Austrália</span></a>
+      <button class="botao claro" type="button" id="outro" aria-pressed="false" aria-controls="etapa-pais">
+        <span>Outro país</span>
+      </button>
+    </div>
+
+    <div id="etapa-pais" class="oculto">
+      <hr class="separador">
+      <h2 class="grupo-titulo"><svg><use href="#brilho"/></svg>Em qual país você está?</h2>
+      <div class="paises" id="paises" role="group" aria-label="País">
+        <button type="button" class="pais" aria-pressed="false">Brasil</button>
+        <button type="button" class="pais" aria-pressed="false">Estados Unidos</button>
+        <button type="button" class="pais" aria-pressed="false">Portugal</button>
+        <button type="button" class="pais" aria-pressed="false">Reino Unido</button>
+        <button type="button" class="pais" aria-pressed="false">Irlanda</button>
+        <button type="button" class="pais" aria-pressed="false">Canadá</button>
+        <button type="button" class="pais" aria-pressed="false">Nova Zelândia</button>
+        <button type="button" class="pais" aria-pressed="false" data-outro>Outro</button>
+      </div>
+      <div class="campo oculto" id="campo-pais-outro">
+        <label for="pais_outro">Qual país?</label>
+        <input id="pais_outro" name="pais_outro" autocomplete="country-name">
+      </div>
+    </div>
+
+    <div id="etapa-resto" class="oculto">
+      <div class="campo">
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" autocomplete="address-level2" required>
+      </div>
+      <div class="campo">
+        <label for="estado">Estado / região <span class="opcional">(se tiver)</span></label>
+        <input id="estado" name="estado" autocomplete="address-level1">
+      </div>
+
+      <h2 class="grupo-titulo"><svg><use href="#brilho"/></svg>Sobre você</h2>
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" autocomplete="name" required>
+      </div>
+
+      <h2 class="grupo-titulo"><svg><use href="#brilho"/></svg>Sobre o seu business</h2>
+      <div class="campo">
+        <label for="business">Nome do business</label>
+        <input id="business" name="business" autocomplete="organization" required>
+      </div>
+      <div class="campo">
+        <label for="instagram">Instagram do business</label>
+        <input id="instagram" name="instagram" placeholder="@seubusiness" autocapitalize="off" required>
+      </div>
+      <div class="campo">
+        <label for="telefone">Telefone / WhatsApp do business</label>
+        <span class="dica" id="dica-tel">Com o código do país. Ex.: +55 11 91234 5678</span>
+        <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="dica-tel" required>
+      </div>
+      <div class="campo">
+        <label for="email">E-mail do business</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" required>
+      </div>
+      <div class="campo">
+        <label for="site">Site do business <span class="opcional">(opcional)</span></label>
+        <input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="www.seubusiness.com">
+      </div>
+      <div class="campo">
+        <label for="categoria">Categoria do business</label>
+        <select id="categoria" name="categoria" required>
+          <option value="" disabled selected>Escolha a que mais combina</option>
+          <option>Beleza &amp; Estética</option>
+          <option>Saúde &amp; Bem-estar</option>
+          <option>Moda &amp; Acessórios</option>
+          <option>Comida &amp; Bebida</option>
+          <option>Casa &amp; Limpeza</option>
+          <option>Trades &amp; Construção</option>
+          <option>Marketing &amp; Criatividade</option>
+          <option>Tecnologia &amp; Digital</option>
+          <option>Consultoria &amp; Negócios</option>
+          <option>Finanças &amp; Imóveis</option>
+          <option>Educação &amp; Cursos</option>
+          <option>Eventos &amp; Presentes</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="oque">O que você faz?</label>
+        <span class="dica" id="dica-oque">Do seu jeito. Ex.: consultoria de imagem para mulheres, bolos personalizados, limpeza de casas.</span>
+        <input id="oque" name="oque" aria-describedby="dica-oque" required>
+      </div>
+      <div class="campo">
+        <label for="cliente">Quem é o seu cliente?</label>
+        <span class="dica" id="dica-cliente">Ex.: mulheres de 20 a 40 anos que querem emagrecer. Ou: pequenos negócios de serviços.</span>
+        <textarea id="cliente" name="cliente" aria-describedby="dica-cliente" required></textarea>
+      </div>
+
+      <div class="armadilha" aria-hidden="true">
+        <label for="website">Não preencha</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="botao" type="submit" id="enviar">
+        <svg><use href="#brilho"/></svg><span>Enviar</span>
+      </button>
+      <p class="erro-envio" id="erro" role="alert"></p>
+      <p class="privacidade">Usamos estas informações só para planejar novos grupos do Clube.</p>
+    </div>
+  </form>
+
+  <section class="cartao fim oculto" id="obrigada" tabindex="-1">
+    <h1>Muito obrigada, milionária!</h1>
+    <p class="intro" style="text-align:center">Recebemos as suas informações.</p>
+    <div class="aviso">
+      Estamos recebendo muitas mensagens de empresárias brasileiras de vários lugares do mundo. Por isso criamos este formulário: estamos pensando em abrir grupos do Clube das Milionárias em outras regiões também.
+    </div>
+    <p style="margin:0">Hoje o Clube é só para quem está na Austrália. Os seus dados ficam guardados com carinho, e quando tiver novidade na sua região, você vai ficar sabendo.</p>
+  </section>
+</main>
+
+<footer>
+  <img src="../img/selo-vermelho.png" alt="" width="829" height="455">
+  Clube das Milionárias · Est. 2026
+</footer>
+<div class="barra-final">
+  <a class="criado" href="https://www.lightleads.com.au" target="_blank" rel="noopener">
+    <span>Criado por</span><img src="../img/light-leads.png" alt="Light Leads" width="360" height="96">
+  </a>
+</div>
+
+<script>
+// Mesmo link do Apps Script do formulário da Austrália. Os dados vão juntos no campo "fora",
+// e o script grava na aba "Fora da Austrália" (nunca em Aplicações).
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwtSyUuVH1tWyGJLYPpnAZ4e1-lQ6vPAcPwLJVssBix5lVwmkwzLuY6NGPZys8LnTSr/exec';
+
+const form = document.getElementById('fora');
+const outro = document.getElementById('outro');
+const etapaPais = document.getElementById('etapa-pais');
+const etapaResto = document.getElementById('etapa-resto');
+const paises = document.getElementById('paises');
+const campoOutro = document.getElementById('campo-pais-outro');
+const paisOutro = document.getElementById('pais_outro');
+const botao = document.getElementById('enviar');
+const erro = document.getElementById('erro');
+let pais = '';
+
+outro.addEventListener('click', () => {
+  outro.setAttribute('aria-pressed', 'true');
+  etapaPais.classList.remove('oculto');
+  etapaPais.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+paises.addEventListener('click', e => {
+  const b = e.target.closest('.pais');
+  if (!b) return;
+  paises.querySelectorAll('.pais').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  paises.classList.remove('invalido-grupo');
+  const ehOutro = b.hasAttribute('data-outro');
+  pais = ehOutro ? '' : b.textContent.trim();
+  campoOutro.classList.toggle('oculto', !ehOutro);
+  paisOutro.required = ehOutro;
+  etapaResto.classList.remove('oculto');
+  (ehOutro ? paisOutro : document.getElementById('cidade')).focus();
+});
+
+form.addEventListener('input', e => e.target.classList.remove('invalido'));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  erro.style.display = 'none';
+  let primeiro = null;
+  form.querySelectorAll('[required]').forEach(el => {
+    const vazio = !el.value.trim();
+    const emailRuim = el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if (vazio || emailRuim) { el.classList.add('invalido'); primeiro = primeiro || el; }
+  });
+  if (!paises.querySelector('[aria-pressed="true"]')) { paises.classList.add('invalido-grupo'); primeiro = primeiro || paises; }
+  if (primeiro) {
+    erro.textContent = 'Falta preencher algum campo (marcado em vermelho).';
+    erro.style.display = 'block';
+    if (primeiro === paises) paises.scrollIntoView({ behavior: 'smooth', block: 'center' }); else primeiro.focus();
+    return;
+  }
+  const ig = form.instagram.value.trim();
+  if (ig && !ig.startsWith('@') && !ig.includes('instagram.com')) form.instagram.value = '@' + ig;
+
+  const dados = {};
+  ['cidade', 'estado', 'nome', 'business', 'instagram', 'telefone', 'email', 'site', 'categoria', 'oque', 'cliente']
+    .forEach(k => { dados[k] = (form[k].value || '').trim(); });
+  dados.pais = pais || paisOutro.value.trim();
+
+  botao.disabled = true;
+  botao.querySelector('span').textContent = 'Enviando...';
+  try {
+    await fetch(ENDPOINT, {
+      method: 'POST', mode: 'no-cors',
+      body: new URLSearchParams({ fora: JSON.stringify(dados), website: form.website.value })
+    });
+    form.classList.add('oculto');
+    const fim = document.getElementById('obrigada');
+    fim.classList.remove('oculto');
+    fim.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    botao.disabled = false;
+    botao.querySelector('span').textContent = 'Enviar';
+    erro.textContent = 'Não conseguimos enviar. Confira a sua internet e tente de novo.';
+    erro.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
