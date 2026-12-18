@@ -162,6 +162,8 @@ footer img { width: 120px; height: auto; display: block; margin: 0 auto 8px; opa
 .criado img { width: 52px; height: auto; margin: 0; opacity: .45; filter: grayscale(1); display: inline-block; transition: opacity .2s, filter .2s; }
 .criado:hover img { opacity: .9; filter: none; }
 footer { display: flex; flex-direction: column; align-items: center; }
+footer .insta { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #7a4a62; font-weight: 600; text-decoration: none; }
+footer .insta:hover, footer .insta:focus-visible { color: var(--vermelho); text-decoration: underline; }
 
 @media (min-width: 640px) {
   .topo { padding-top: 56px; }
