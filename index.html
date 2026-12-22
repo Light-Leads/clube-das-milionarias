@@ -64,10 +64,11 @@
       <label for="site">Site do business <span class="opcional">(opcional)</span></label>
       <input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="www.seubusiness.com.au">
     </div>
-    <div class="campo linha">
+    <div class="campo">
+     <div class="linha">
       <div>
         <label for="cidade">Cidade</label>
-        <input id="cidade" name="cidade" placeholder="Ex.: Gold Coast" required>
+        <input id="cidade" name="cidade" placeholder="Ex.: Gold Coast" aria-describedby="dica-cidade" required>
       </div>
       <div>
         <label for="estado">Estado</label>
@@ -77,6 +78,8 @@
           <option>SA</option><option>TAS</option><option>ACT</option><option>NT</option>
         </select>
       </div>
+     </div>
+      <span class="dica" id="dica-cidade" style="margin:6px 0 0">A cidade onde você mora agora, aqui na Austrália, e onde o seu business atua.</span>
     </div>
     <div class="campo">
       <label for="categoria">Categoria do business</label>
