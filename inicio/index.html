@@ -120,21 +120,33 @@
         <input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="www.seubusiness.com">
       </div>
       <div class="campo">
+        <label for="atendimento">Como o seu business atende?</label>
+        <select id="atendimento" name="atendimento" required>
+          <option value="" disabled selected>Escolha uma opção</option>
+          <option>Online</option>
+          <option>Presencial</option>
+          <option>Online e presencial</option>
+        </select>
+      </div>
+      <div class="campo">
         <label for="categoria">Categoria do business</label>
         <select id="categoria" name="categoria" required>
           <option value="" disabled selected>Escolha a que mais combina</option>
           <option>Beleza &amp; Estética</option>
-          <option>Saúde &amp; Bem-estar</option>
-          <option>Moda &amp; Acessórios</option>
-          <option>Comida &amp; Bebida</option>
           <option>Casa &amp; Limpeza</option>
-          <option>Trades &amp; Construção</option>
-          <option>Marketing &amp; Criatividade</option>
-          <option>Tecnologia &amp; Digital</option>
+          <option>Comida &amp; Bebida</option>
           <option>Consultoria &amp; Negócios</option>
-          <option>Finanças &amp; Imóveis</option>
           <option>Educação &amp; Cursos</option>
+          <option>Entretenimento &amp; Artes</option>
           <option>Eventos &amp; Presentes</option>
+          <option>Finanças &amp; Imóveis</option>
+          <option>Fotografia &amp; Vídeo</option>
+          <option>Marketing &amp; Criatividade</option>
+          <option>Moda &amp; Acessórios</option>
+          <option>Saúde &amp; Bem-estar</option>
+          <option>Tecnologia &amp; Digital</option>
+          <option>Trades &amp; Construção</option>
+          <option>Turismo &amp; Transporte</option>
           <option>Outro</option>
         </select>
       </div>
@@ -243,7 +255,7 @@ form.addEventListener('submit', async e => {
   if (ig && !ig.startsWith('@') && !ig.includes('instagram.com')) form.instagram.value = '@' + ig;
 
   const dados = {};
-  ['cidade', 'estado', 'nome', 'business', 'instagram', 'telefone', 'email', 'site', 'categoria', 'oque', 'cliente']
+  ['cidade', 'estado', 'nome', 'business', 'instagram', 'telefone', 'email', 'site', 'atendimento', 'categoria', 'oque', 'cliente']
     .forEach(k => { dados[k] = (form[k].value || '').trim(); });
   dados.pais = pais || paisOutro.value.trim();
 
